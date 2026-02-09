@@ -1,0 +1,10 @@
+# =========================
+# macOS system files
+# =========================
+.DS_Store
+
+# =========================
+# Ignore all sub-directories under claude/data
+# but keep claude/data itself and files inside it
+# =========================
+claude/data/*/

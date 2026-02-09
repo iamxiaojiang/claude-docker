@@ -1,0 +1,20 @@
+services:
+  claude:
+    build: .
+    image: ${CLAUDE_IMAGE_NAME}
+    stdin_open: true
+    tty: true
+    container_name: ${CLAUDE_CONTAINER_NAME}
+    # 【新增】固定主机名，防止 Claude 认为换了机器
+    hostname: claude-cli-stable
+    # 显式指定用户，确保始终操作 /root/.claude
+    user: root
+    environment:
+      - http_proxy=${HTTP_PROXY}
+      - https_proxy=${HTTPS_PROXY}
+      # 【建议】手动指定家目录，确保软件找对地方
+      - HOME=/root
+    volumes:
+      - ${PROJECT_PATH}:/workspace
+      - ../claude/data:/root/.claude
+      - ../claude/claude.json:/root/.claude.json
